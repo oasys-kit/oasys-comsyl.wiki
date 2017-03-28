@@ -13,7 +13,9 @@ sudo get-apt install libopenmpi-dev
 ```
 
 
-Then install PETSC and set the environment: 
+COMSYL user the sparse eigensolver petsc (https://www.mcs.anl.gov/petsc/) based on slepc (http://slepc.upv.es/).
+
+Install slepc and set the environment: 
 ```
 git clone -b maint https://bitbucket.org/petsc/petsc petsc
 cd petsc
@@ -25,6 +27,14 @@ export PETSC_ARCH=arch-linux2-c-opt
 
 ```
 
+It is very important to compile petsc with the SAME mpi implementation and version with which mpi4py is/will be compiled. It is very important to compile with complex scalars: --with-scalar-type=complex
+
+I used for petsc configure:
+```
+./configure --with-cc=/usr/bin/mpicc.openmpi --with-mpi-f90=/usr/bin/mpif90.openmpi --with-mpiexec=/usr/bin/mpiexec.openmpi --with-cxx=/usr/bin/mpicxx.openmpi --with-scalar-type=complex --with-mpi-dir=/usr/lib/openmpi --with-debug=0 COPTFLAGS='-O3 -march=native -mtune=native' CXXOPTFLAGS='-O3 -march=native -mtune=native' FOPTFLAGS='-O3 -march=native -mtune=native'
+```
+
+
 Then install SLEPc
 ```
 # Install SLEPc (see web)
@@ -32,10 +42,13 @@ Then install SLEPc
 export SLEPC_DIR=/users/srio/OASYS_VE/comsyl_srio/slepc-3.7.3
 ```
 
-Now the Python bindings:
+Now the Python stuff:
 
 ```
+# Install numpy, scipy
 # install Cython. See https://pypi.python.org/pypi/Cython/
+# Install mpi4py
+# Install srwlib
 
 git clone https://bitbucket.org/petsc/petsc4py.git
 cd petsc4py
