@@ -53,12 +53,14 @@ Now the Python stuff:
 git clone https://bitbucket.org/petsc/petsc4py.git
 cd petsc4py
 git checkout maint
-python setup.py build develop
+python setup.py build
+pip install .
 
 
 git clone https://bitbucket.org/slepc/slepc4py.git
 cd slepc4py
-python setup.py build develop
+python setup.py build
+pip install .
 
 
 ```
