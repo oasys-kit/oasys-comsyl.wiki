@@ -13,7 +13,7 @@ sudo get-apt install libopenmpi-dev
 ```
 
 
-COMSYL user the sparse eigensolver petsc (https://www.mcs.anl.gov/petsc/) based on slepc (http://slepc.upv.es/).
+COMSYL user the sparse eigensolver  slepc (http://slepc.upv.es/) based on petsc(https://www.mcs.anl.gov/petsc/).
 
 Install slepc and set the environment: 
 ```
